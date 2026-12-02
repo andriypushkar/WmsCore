@@ -10,7 +10,8 @@ namespace Wms.Application.Services
         private readonly SemaphoreSlim _slotLock = new(1, 1);
 
         public async Task<PlacementResult> PlaceProductInSlotAsync(
-            WarehouseSlot slot, Product product, CancellationToken ct = default)
+            WarehouseSlot slot, Product product, CancellationToken ct = default
+            )
         {
             // Throws OperationCanceledException immediately if cancelled before start
             ct.ThrowIfCancellationRequested();

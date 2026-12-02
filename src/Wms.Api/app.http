@@ -1,0 +1,61 @@
+@baseUrl = http://localhost:5079
+
+### 1. Get all warehouse slots
+GET {{baseUrl}}/api/slots
+Accept: application/json
+
+### 2. Get a single slot by code (Expect 404)
+GET {{baseUrl}}/api/slots/WMS-01-01.001.001.001
+Accept: application/json
+
+### 3. Get a single slot by code (Expect 200)
+GET {{baseUrl}}/api/slots/WMS01-01.001.002.001
+Accept: application/json
+
+### 4. Place a valid product into a slot (Expect 200 OK)
+POST {{baseUrl}}/api/slots/WMS01-01.001.001.001/place
+Content-Type: application/json
+
+{
+  "sku": "TILE-100",
+  "name": "Ceramic Floor Tile",
+  "weightKg": 25.0,
+  "size": {
+    "widthCm": 30,
+    "heightCm": 2,
+    "depthCm": 30
+  },
+  "description": "Standard indoor tile"
+}
+
+### 5. Place a valid product into a ivalid slot (Expect 404 Not Found (missing slot))
+POST {{baseUrl}}/api/slots/WMS-01-01.001.001.001/place
+Content-Type: application/json
+
+{
+  "sku": "TILE-100",
+  "name": "Ceramic Floor Tile",
+  "weightKg": 25.0,
+  "size": {
+    "widthCm": 30,
+    "heightCm": 2,
+    "depthCm": 30
+  },
+  "description": "Standard indoor tile"
+}
+
+### 6. Place a valid product into a slot but with overweight (Expect 400 Bad Request)
+POST {{baseUrl}}/api/slots/WMS01-01.001.001.001/place
+Content-Type: application/json
+
+{
+  "sku": "TILE-100",
+  "name": "Ceramic Floor Tile",
+  "weightKg": 3225.0,
+  "size": {
+    "widthCm": 30,
+    "heightCm": 2,
+    "depthCm": 30
+  },
+  "description": "Standard indoor tile"
+}

@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Http.HttpResults;
-using Wms.Api.Storage;
 using Wms.Application.Interfaces;
 using Wms.Application.Models;
 using Wms.Domain.Entities;
@@ -41,6 +40,10 @@ namespace Wms.Api.Endpoints
             }
 
             var result = await inventoryService.PlaceProductInSlotAsync(slot, product, ct);
+            if (result.Success)
+            {
+                await store.SaveChangesAsync(ct);
+            }
             return result.Success
                 ? TypedResults.Ok(result)
                 : TypedResults.BadRequest(result);

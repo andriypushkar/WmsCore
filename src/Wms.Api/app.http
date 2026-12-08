@@ -9,7 +9,7 @@ GET {{baseUrl}}/api/slots/WMS-01-01.001.001.001
 Accept: application/json
 
 ### 3. Get a single slot by code (Expect 200)
-GET {{baseUrl}}/api/slots/WMS01-01.001.002.001
+GET {{baseUrl}}/api/slots/WMS01-01.001.001.001
 Accept: application/json
 
 ### 4. Place a valid product into a slot (Expect 200 OK)
@@ -26,6 +26,22 @@ Content-Type: application/json
     "depthCm": 30
   },
   "description": "Standard indoor tile"
+}
+
+### 4.1. Place a valid product into a slot (Expect 200 OK)
+POST {{baseUrl}}/api/slots/WMS01-01.001.001.001/place
+Content-Type: application/json
+
+{
+  "sku": "TILE-001",
+  "name": "Tiny Ceramic Floor Tile",
+  "weightKg": 4.0,
+  "size": {
+    "widthCm": 5,
+    "heightCm": 2,
+    "depthCm": 3
+  },
+  "description": "Little indoor tile"
 }
 
 ### 5. Place a valid product into a ivalid slot (Expect 404 Not Found (missing slot))

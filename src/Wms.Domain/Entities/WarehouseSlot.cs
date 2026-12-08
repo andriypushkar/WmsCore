@@ -1,17 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
 using Wms.Domain.Enums;
 
 namespace Wms.Domain.Entities
 {
     public class WarehouseSlot
     {
+        public Guid Id { get; private set; }
         public required string SlotCode { get; init; }
         public required double MaxWeightKg { get; init; }
         public required double MaxVolumeCm3 { get; init; }
         public SlotStatus Status { get; private set; } = SlotStatus.Available;
+        public int Version { get; private set; }
 
+        // Needed for EF Core materialization
+        public WarehouseSlot() { }
+ 
         private readonly List<Product> _storedProducts = [];
         public IReadOnlyCollection<Product> StoredProducts => _storedProducts.AsReadOnly();
 
@@ -34,6 +37,7 @@ namespace Wms.Domain.Entities
             }
 
             _storedProducts.Add(product);
+            Version++;
 
             const double Tolerance = 1e-9;
             

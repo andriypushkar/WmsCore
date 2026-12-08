@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Options;
 using System.Collections.Concurrent;
 using Wms.Api.Options;
+using Wms.Application.Interfaces;
 using Wms.Domain.Entities;
 
 namespace Wms.Api.Storage
@@ -63,6 +64,11 @@ namespace Wms.Api.Storage
 
             return Task.FromResult(slots);
 
+        }
+
+        public Task SaveChangesAsync(CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
         }
     }
 }
